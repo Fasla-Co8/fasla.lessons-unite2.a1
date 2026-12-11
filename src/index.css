@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fasla-navy: #0e3168;
+    --fasla-blue: #1768e5;
+    --fasla-emerald: #12c474;
+    --fasla-surface: #f6f8fb;
+  }
+
+  body {
+    font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-en {
+    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@keyframes subtleZoomSpeak {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.035) translate3d(0, -3px, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-video-speak {
+  animation: subtleZoomSpeak 5s ease-in-out infinite;
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  animation: wavePulse 0.7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-video-speak,
+  .animate-wave-bar {
+    animation: none !important;
+  }
+}
